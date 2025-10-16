@@ -1,0 +1,9 @@
+tunnel: 9839827c-0369-47fe-99cb-0bafa2e4cd27
+credentials-file: C:\Users\Ai\.cloudflared\9839827c-0369-47fe-99cb-0bafa2e4cd27.json
+
+ingress:
+  - hostname: valuation.cidrum.com
+    service: http://localhost:3001
+  - hostname: surgicalbay.cidrum.com
+    service: http://localhost:8080
+  - service: http_status:404

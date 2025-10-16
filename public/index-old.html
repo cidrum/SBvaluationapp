@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surgical Inventory Valuation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 0.95em;
+        }
+
+        .tab-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            color: #666;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            color: #667eea;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .file-upload-area {
+            border: 3px dashed #667eea;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .file-upload-area:hover {
+            background: #f8f9fa;
+            border-color: #764ba2;
+        }
+
+        .file-upload-area.dragover {
+            background: #e8eaff;
+            border-color: #667eea;
+        }
+
+        .file-info {
+            margin-top: 15px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .file-info.active {
+            display: block;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            cursor: pointer;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .progress-container {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .progress-container.active {
+            display: block;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .progress-text {
+            text-align: center;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .download-btn {
+            margin-top: 15px;
+        }
+
+        .result {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+        }
+
+        .result.active {
+            display: block;
+        }
+
+        .result h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .pricing-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.85em;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            color: #667eea;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .analysis {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            color: #333;
+        }
+
+        .error {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #fee;
+            border-left: 5px solid #e74c3c;
+            border-radius: 8px;
+            color: #c0392b;
+        }
+
+        .error.active {
+            display: block;
+        }
+
+        .price-list {
+            margin-top: 15px;
+        }
+
+        .price-list summary {
+            cursor: pointer;
+            color: #667eea;
+            font-weight: 600;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .price-list details[open] summary {
+            margin-bottom: 10px;
+        }
+
+        .price-items {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .price-tag {
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9em;
+        }
+
+        .info-box {
+            background: #e8eaff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+            color: #555;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Surgical Inventory Valuation</h1>
+        <p class="subtitle">Get instant market valuations for your surgical products</p>
+
+        <!-- Tabs -->
+        <div class="tab-container">
+            <button class="tab active" onclick="switchTab('single')">Single Product</button>
+            <button class="tab" onclick="switchTab('batch')">Batch Upload (CSV/Excel)</button>
+        </div>
+
+        <!-- Single Product Tab -->
+        <div id="single-tab" class="tab-content active">
+            <form id="valuationForm">
+                <div class="form-group">
+                    <label for="product_name">Product Name <span class="required">*</span></label>
+                    <input
+                        type="text"
+                        id="product_name"
+                        name="product_name"
+                        placeholder="e.g., Stryker Hip Replacement System"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Product Description</label>
+                    <textarea
+                        id="description"
+                        name="description"
+                        placeholder="Enter product details, model number, specifications, etc."
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="manufacturer">Manufacturer</label>
+                    <input
+                        type="text"
+                        id="manufacturer"
+                        name="manufacturer"
+                        placeholder="e.g., Stryker, Medtronic, Johnson & Johnson"
+                    >
+                </div>
+
+                <button type="submit" id="submitBtn">Get Valuation</button>
+            </form>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Analyzing market data...</p>
+            </div>
+
+            <div class="error" id="error"></div>
+
+            <div class="result" id="result">
+                <h2>Valuation Results</h2>
+                <div class="pricing-stats">
+                    <div class="stat-box">
+                        <div class="stat-label">Average Price</div>
+                        <div class="stat-value" id="avgPrice">-</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Min Price</div>
+                        <div class="stat-value" id="minPrice">-</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Max Price</div>
+                        <div class="stat-value" id="maxPrice">-</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Listings Found</div>
+                        <div class="stat-value" id="totalListings">-</div>
+                    </div>
+                </div>
+
+                <div class="price-list">
+                    <details>
+                        <summary>View All Prices Found</summary>
+                        <div class="price-items" id="priceItems"></div>
+                    </details>
+                </div>
+
+                <div class="analysis" id="analysis"></div>
+            </div>
+        </div>
+
+        <!-- Batch Upload Tab -->
+        <div id="batch-tab" class="tab-content">
+            <div class="info-box">
+                <h3>📋 Batch Valuation Instructions</h3>
+                <ul>
+                    <li>Upload a CSV or Excel file (.csv, .xlsx, .xls)</li>
+                    <li>Your file must have columns for product information</li>
+                    <li>Supported column names: Product Name, Item, Description, Manufacturer</li>
+                    <li>All rows without a "Valuation" value will be processed</li>
+                    <li>For Excel files with multiple sheets, choose to process all or just the first</li>
+                    <li>Download the completed file with valuations added</li>
+                </ul>
+            </div>
+
+            <form id="batchForm">
+                <div class="file-upload-area" id="dropZone">
+                    <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" style="display: none;">
+                    <p style="font-size: 1.2em; color: #667eea; margin-bottom: 10px;">📁 Drop your file here or click to browse</p>
+                    <p style="color: #999; font-size: 0.9em;">Supports CSV, XLSX, XLS files</p>
+                </div>
+
+                <div class="file-info" id="fileInfo">
+                    <strong>Selected file:</strong> <span id="fileName"></span>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="processAllSheets" name="processAllSheets">
+                    <label for="processAllSheets" style="margin: 0;">Process all worksheets (Excel only)</label>
+                </div>
+
+                <button type="submit" id="batchSubmitBtn">Start Batch Valuation</button>
+            </form>
+
+            <div class="progress-container" id="progressContainer">
+                <h3 style="color: #333; margin-bottom: 15px;">Processing Your File...</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%;">0%</div>
+                </div>
+                <div class="progress-text" id="progressText">Initializing...</div>
+                <button id="downloadBtn" class="download-btn" style="display: none;">Download Valued File</button>
+            </div>
+
+            <div class="error" id="batchError"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentTab = 'single';
+        let currentJobId = null;
+        let progressInterval = null;
+
+        function switchTab(tab) {
+            currentTab = tab;
+
+            // Update tab buttons
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+            document.getElementById(`${tab}-tab`).classList.add('active');
+        }
+
+        // Single Product Form Handler
+        const form = document.getElementById('valuationForm');
+        const loading = document.getElementById('loading');
+        const result = document.getElementById('result');
+        const error = document.getElementById('error');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            loading.classList.add('active');
+            result.classList.remove('active');
+            error.classList.remove('active');
+            submitBtn.disabled = true;
+
+            const formData = {
+                product_name: document.getElementById('product_name').value,
+                description: document.getElementById('description').value,
+                manufacturer: document.getElementById('manufacturer').value
+            };
+
+            try {
+                const response = await fetch('/valuation', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    document.getElementById('avgPrice').textContent = '$' + data.pricing_data.average.toFixed(2);
+                    document.getElementById('minPrice').textContent = '$' + data.pricing_data.min.toFixed(2);
+                    document.getElementById('maxPrice').textContent = '$' + data.pricing_data.max.toFixed(2);
+                    document.getElementById('totalListings').textContent = data.pricing_data.total_listings;
+
+                    const priceItems = document.getElementById('priceItems');
+                    priceItems.innerHTML = data.pricing_data.individual_prices
+                        .map(price => `<span class="price-tag">$${price.toFixed(2)}</span>`)
+                        .join('');
+
+                    document.getElementById('analysis').textContent = data.analysis;
+                    result.classList.add('active');
+                } else {
+                    error.textContent = data.error || 'An error occurred. Please try again.';
+                    error.classList.add('active');
+                }
+            } catch (err) {
+                error.textContent = 'Network error. Please check your connection and try again.';
+                error.classList.add('active');
+            } finally {
+                loading.classList.remove('active');
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Batch Upload Handler
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const fileInfo = document.getElementById('fileInfo');
+        const fileName = document.getElementById('fileName');
+        const batchForm = document.getElementById('batchForm');
+        const batchError = document.getElementById('batchError');
+        const progressContainer = document.getElementById('progressContainer');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                fileInput.files = files;
+                handleFileSelect();
+            }
+        });
+
+        fileInput.addEventListener('change', handleFileSelect);
+
+        function handleFileSelect() {
+            if (fileInput.files.length > 0) {
+                fileName.textContent = fileInput.files[0].name;
+                fileInfo.classList.add('active');
+            }
+        }
+
+        batchForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!fileInput.files.length) {
+                batchError.textContent = 'Please select a file first.';
+                batchError.classList.add('active');
+                return;
+            }
+
+            batchError.classList.remove('active');
+            progressContainer.classList.add('active');
+            document.getElementById('batchSubmitBtn').disabled = true;
+            downloadBtn.style.display = 'none';
+
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+            formData.append('processAllSheets', document.getElementById('processAllSheets').checked);
+
+            try {
+                const response = await fetch('/batch-upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    currentJobId = data.jobId;
+                    startProgressMonitoring();
+                } else {
+                    batchError.textContent = data.error || 'Upload failed.';
+                    batchError.classList.add('active');
+                    progressContainer.classList.remove('active');
+                    document.getElementById('batchSubmitBtn').disabled = false;
+                }
+            } catch (err) {
+                batchError.textContent = 'Upload failed. Please try again.';
+                batchError.classList.add('active');
+                progressContainer.classList.remove('active');
+                document.getElementById('batchSubmitBtn').disabled = false;
+            }
+        });
+
+        function startProgressMonitoring() {
+            progressInterval = setInterval(async () => {
+                try {
+                    const response = await fetch(`/batch-status/${currentJobId}`);
+                    const job = await response.json();
+
+                    progressFill.style.width = job.progress + '%';
+                    progressFill.textContent = job.progress + '%';
+                    progressText.textContent = `Processing: ${job.current || 0} of ${job.total || 0} rows`;
+
+                    if (job.status === 'completed') {
+                        clearInterval(progressInterval);
+                        progressText.textContent = '✅ Processing complete! Click below to download.';
+                        downloadBtn.style.display = 'block';
+                        downloadBtn.onclick = () => window.location.href = `/batch-download/${currentJobId}`;
+                        document.getElementById('batchSubmitBtn').disabled = false;
+                    } else if (job.status === 'failed') {
+                        clearInterval(progressInterval);
+                        progressText.textContent = '❌ Processing failed: ' + job.error;
+                        document.getElementById('batchSubmitBtn').disabled = false;
+                    }
+                } catch (err) {
+                    console.error('Error checking status:', err);
+                }
+            }, 2000);
+        }
+
+        downloadBtn.addEventListener('click', () => {
+            window.location.href = `/batch-download/${currentJobId}`;
+        });
+    </script>
+</body>
+</html>

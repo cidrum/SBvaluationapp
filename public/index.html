@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Surgical Inventory Valuation | Handy Dandy Medical Supplies Appraisal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/dark-theme.css?v=3">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #1a1a1a;
+            color: #e5e5e5;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #E5E5E5;
+        }
+
+        header > div:first-child {
+            text-align: left;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #000000;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #666666;
+            font-weight: 400;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #E5E5E5;
+            padding-bottom: 0;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 16px 24px;
+            font-size: 1em;
+            font-weight: 500;
+            color: #666666;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .tab-btn:hover {
+            color: #000000;
+        }
+
+        .tab-btn.active {
+            color: #000000;
+            border-bottom-color: #000000;
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #000000;
+            font-size: 0.95em;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #E5E5E5;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.3s;
+            background: #FFFFFF;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #000000;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .required {
+            color: #EF4444;
+        }
+
+        /* Buttons */
+        button {
+            background: #000000;
+            color: #FFFFFF;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #FFFFFF;
+            color: #000000;
+            border: 1px solid #E5E5E5;
+        }
+
+        .btn-secondary:hover {
+            background: #F5F5F5;
+        }
+
+        /* Cards */
+        .card {
+            background: #FFFFFF;
+            border: 1px solid #E5E5E5;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 24px;
+        }
+
+        .card h2 {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        /* File Upload */
+        .file-upload-area {
+            border: 2px dashed #E5E5E5;
+            border-radius: 12px;
+            padding: 60px 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: #FAFAFA;
+        }
+
+        .file-upload-area:hover {
+            border-color: #000000;
+            background: #FFFFFF;
+        }
+
+        .file-upload-area.dragover {
+            border-color: #000000;
+            background: #F5F5F5;
+        }
+
+        .upload-icon {
+            font-size: 3em;
+            margin-bottom: 16px;
+        }
+
+        .file-info {
+            display: none;
+            padding: 16px;
+            background: #F5F5F5;
+            border-radius: 8px;
+            margin-top: 16px;
+        }
+
+        .file-info.active {
+            display: block;
+        }
+
+        /* Column Mapping */
+        .column-mapping {
+            display: none;
+            background: #F5F5F5;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 24px 0;
+        }
+
+        .column-mapping.active {
+            display: block;
+        }
+
+        .mapping-row {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+            align-items: center;
+        }
+
+        .mapping-row label {
+            margin: 0;
+        }
+
+        /* Progress */
+        .progress-container {
+            display: none;
+            margin-top: 24px;
+        }
+
+        .progress-container.active {
+            display: block;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 40px;
+            background: #E5E5E5;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #000000;
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        .progress-text {
+            text-align: center;
+            color: #666666;
+            margin-bottom: 16px;
+        }
+
+        /* Results */
+        .result {
+            display: none;
+            margin-top: 32px;
+        }
+
+        .result.active {
+            display: block;
+        }
+
+        .pricing-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-box {
+            background: #FFFFFF;
+            border: 1px solid #E5E5E5;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-label {
+            color: #666666;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            color: #000000;
+            font-size: 1.8em;
+            font-weight: 700;
+        }
+
+        .analysis {
+            background: #F5F5F5;
+            padding: 24px;
+            border-radius: 8px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        /* Alerts */
+        .alert {
+            display: none;
+            padding: 16px;
+            border-radius: 8px;
+            margin: 16px 0;
+        }
+
+        .alert.active {
+            display: block;
+        }
+
+        .alert-error {
+            background: #FEE;
+            border: 1px solid #EF4444;
+            color: #991B1B;
+        }
+
+        .alert-success {
+            background: #ECFDF5;
+            border: 1px solid #22C55E;
+            color: #065F46;
+        }
+
+        .alert-info {
+            background: #EFF6FF;
+            border: 1px solid #3B82F6;
+            color: #1E40AF;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: #F5F5F5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            border-left: 4px solid #000000;
+        }
+
+        .info-box h3 {
+            font-size: 1.1em;
+            margin-bottom: 12px;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+
+        /* Checkboxes */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            cursor: pointer;
+        }
+
+        /* Loading Spinner */
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #E5E5E5;
+            border-top: 4px solid #000000;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Price Tags */
+        .price-list {
+            margin-top: 20px;
+        }
+
+        .price-list summary {
+            cursor: pointer;
+            font-weight: 500;
+            padding: 12px;
+            background: #F5F5F5;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .price-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px;
+        }
+
+        .price-tag {
+            background: #000000;
+            color: #FFFFFF;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.9em;
+        }
+
+        /* Google Sheets Specific */
+        .credentials-textarea {
+            font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+            font-size: 0.85em;
+            min-height: 200px;
+        }
+
+        .sheet-selection {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .sheet-checkbox {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                text-align: left;
+                border-bottom: none;
+                border-left: 3px solid transparent;
+            }
+
+            .tab-btn.active {
+                border-bottom: none;
+                border-left-color: #000000;
+            }
+
+            .mapping-row {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>Surgical Inventory Valuation</h1>
+                <p class="subtitle">Handy Dandy Medical Supplies Appraisal</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <span id="userDisplay" style="color: #666; font-size: 14px;"></span>
+                <button onclick="logout()" style="background: #EF4444; padding: 8px 16px; border-radius: 6px; border: none; color: white; cursor: pointer; font-size: 14px; font-weight: 500;">Logout</button>
+            </div>
+        </header>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('single')">Single Product</button>
+            <button class="tab-btn" onclick="switchTab('batch')">Batch Upload</button>
+            <button class="tab-btn" onclick="switchTab('sheets')">Google Sheets</button>
+        </div>
+
+        <!-- Single Product Tab -->
+        <div id="single-tab" class="tab-content active">
+            <div class="card">
+                <h2>Single Product Valuation</h2>
+                <form id="valuationForm">
+                    <div class="form-group">
+                        <label for="product_name">Product Name <span class="required">*</span></label>
+                        <input type="text" id="product_name" placeholder="e.g., Stryker Hip Replacement System" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Product Description</label>
+                        <textarea id="description" placeholder="Enter product details, model number, specifications..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="manufacturer">Manufacturer</label>
+                        <input type="text" id="manufacturer" placeholder="e.g., Stryker, Medtronic, Johnson & Johnson">
+                    </div>
+
+                    <button type="submit" id="submitBtn">Get Valuation</button>
+                </form>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Analyzing market data...</p>
+                </div>
+
+                <div class="alert alert-error" id="error"></div>
+
+                <div class="result" id="result">
+                    <h2>Valuation Results</h2>
+                    <div class="pricing-stats">
+                        <div class="stat-box">
+                            <div class="stat-label">Average Price</div>
+                            <div class="stat-value" id="avgPrice">-</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Min Price</div>
+                            <div class="stat-value" id="minPrice">-</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Max Price</div>
+                            <div class="stat-value" id="maxPrice">-</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Listings Found</div>
+                            <div class="stat-value" id="totalListings">-</div>
+                        </div>
+                    </div>
+
+                    <div class="price-list">
+                        <details>
+                            <summary>View All Prices Found</summary>
+                            <div class="price-items" id="priceItems"></div>
+                        </details>
+                    </div>
+
+                    <div class="analysis" id="analysis"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Batch Upload Tab -->
+        <div id="batch-tab" class="tab-content">
+            <div class="card">
+                <h2>Batch Upload</h2>
+
+                <div class="info-box">
+                    <h3>📋 Instructions</h3>
+                    <ul>
+                        <li>Upload CSV or Excel file (.csv, .xlsx, .xls)</li>
+                        <li>Map your columns to our required fields</li>
+                        <li>All rows without valuations will be processed</li>
+                        <li>Download the completed file with valuations</li>
+                    </ul>
+                </div>
+
+                <div id="batch-step-1">
+                    <form id="batchForm">
+                        <div class="file-upload-area" id="dropZone">
+                            <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" style="display: none;">
+                            <div class="upload-icon">📁</div>
+                            <p style="font-size: 1.2em; margin-bottom: 8px;">Drop your file here or click to browse</p>
+                            <p style="color: #666;">Supports CSV, XLSX, XLS files</p>
+                        </div>
+
+                        <div class="file-info" id="fileInfo">
+                            <strong>Selected:</strong> <span id="fileName"></span>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="column-mapping" id="batchColumnMapping">
+                    <h3>Map Your Columns</h3>
+                    <p style="margin-bottom: 20px; color: #666;">Select which columns in your file correspond to each field:</p>
+
+                    <div class="mapping-row">
+                        <label>Product Name <span class="required">*</span></label>
+                        <select id="batchProductCol"></select>
+                    </div>
+
+                    <div class="mapping-row">
+                        <label>Description</label>
+                        <select id="batchDescCol">
+                            <option value="">None</option>
+                        </select>
+                    </div>
+
+                    <div class="mapping-row">
+                        <label>Manufacturer</label>
+                        <select id="batchMfgCol">
+                            <option value="">None</option>
+                        </select>
+                    </div>
+
+                    <div class="mapping-row">
+                        <label>Quantity</label>
+                        <select id="batchQuantityCol">
+                            <option value="">None</option>
+                        </select>
+                    </div>
+
+                    <div class="mapping-row">
+                        <label>Unit of Measure</label>
+                        <select id="batchUomCol">
+                            <option value="">None</option>
+                        </select>
+                    </div>
+
+                    <div class="mapping-row">
+                        <label>Valuation Column</label>
+                        <select id="batchValuationCol">
+                            <option value="">Create new "Valuation" column</option>
+                        </select>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="batchProcessAllSheets">
+                        <label for="batchProcessAllSheets" style="margin: 0;">Process all worksheets</label>
+                    </div>
+
+                    <div style="display: flex; gap: 12px; margin-top: 20px;">
+                        <button class="btn-secondary" onclick="cancelBatchMapping()">Cancel</button>
+                        <button onclick="startBatchProcessing()">Start Processing</button>
+                    </div>
+                </div>
+
+                <div class="progress-container" id="batchProgress">
+                    <h3>Processing Your File...</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="batchProgressFill" style="width: 0%;">0%</div>
+                    </div>
+                    <div class="progress-text" id="batchProgressText">Initializing...</div>
+                    <button id="batchDownloadBtn" style="display: none;">Download Valued File</button>
+                </div>
+
+                <div class="alert alert-error" id="batchError"></div>
+            </div>
+        </div>
+
+        <!-- Google Sheets Tab -->
+        <div id="sheets-tab" class="tab-content">
+            <div class="card">
+                <h2>Google Sheets Integration</h2>
+
+                <div class="info-box">
+                    <h3>📊 How it Works</h3>
+                    <ul>
+                        <li>Enter your Spreadsheet ID from the Google Sheets URL</li>
+                        <li>Paste your Service Account credentials (JSON)</li>
+                        <li>Select which sheets to process and map your columns</li>
+                        <li>Valuations are written directly to your sheet in real-time!</li>
+                    </ul>
+                </div>
+
+                <!-- Saved Connections List -->
+                <div id="savedConnectionsList" style="display: none; margin-bottom: 24px;">
+                    <h3>📋 Your Saved Connections</h3>
+                    <div id="connectionsContainer" style="display: grid; gap: 12px; margin: 16px 0;"></div>
+                    <button onclick="showNewConfigForm()" class="btn-secondary" style="margin-top: 12px;">+ Add New Connection</button>
+                </div>
+
+                <!-- Saved Connections  Sub-card Styles -->
+                <style>
+                    .connection-card {
+                        background: #F5F5F5;
+                        border: 1px solid #E5E5E5;
+                        border-radius: 8px;
+                        padding: 16px;
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                    }
+                    .connection-info h4 {
+                        margin: 0 0 4px 0;
+                        font-size: 1.1em;
+                    }
+                    .connection-info p {
+                        margin: 0;
+                        color: #666;
+                        font-size: 0.9em;
+                    }
+                    .connection-actions {
+                        display: flex;
+                        gap: 8px;
+                    }
+                    .connection-actions button {
+                        padding: 8px 16px;
+                        font-size: 0.9em;
+                    }
+                </style>
+
+                <div id="sheets-step-1" style="display: none;">
+                    <h3>Connect to Your Spreadsheet</h3>
+
+                    <div class="form-group">
+                        <label for="connectionName">Connection Name <span class="required">*</span></label>
+                        <input type="text" id="connectionName" placeholder="e.g., My Medical Inventory, Hospital 1">
+                        <small style="display: block; margin-top: 4px; color: #666;">A friendly name to identify this connection</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="spreadsheetId">Spreadsheet ID <span class="required">*</span></label>
+                        <input type="text" id="spreadsheetId" placeholder="Found in URL: docs.google.com/spreadsheets/d/SPREADSHEET_ID/edit">
+                        <small style="display: block; margin-top: 4px; color: #666;">Copy the ID from your Google Sheets URL</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="serviceAccountCreds">Service Account Credentials <span class="required">*</span></label>
+                        <textarea
+                            id="serviceAccountCreds"
+                            rows="8"
+                            placeholder='{"type": "service_account", "project_id": "...", "private_key": "...", ...}'
+                            style="font-family: monospace; font-size: 13px; resize: vertical;"></textarea>
+                        <small style="display: block; margin-top: 4px; color: #666;">
+                            <a href="https://console.cloud.google.com/iam-admin/serviceaccounts" target="_blank">Create a service account</a>,
+                            enable Google Sheets API, and paste the JSON key here
+                        </small>
+                    </div>
+
+                    <div style="display: flex; gap: 12px;">
+                        <button class="btn-secondary" onclick="cancelNewConnection()">Cancel</button>
+                        <button onclick="connectGoogleSheets()">Save & Connect</button>
+                    </div>
+                </div>
+
+                <div class="column-mapping" id="sheetsColumnMapping">
+                    <div id="sheetsConnectedInfo"></div>
+
+                    <h3>Select Sheets to Process</h3>
+                    <div class="sheet-selection" id="sheetSelection"></div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="sheetsProcessAll">
+                        <label for="sheetsProcessAll" style="margin: 0;">Process all sheets</label>
+                    </div>
+
+                    <h3 style="margin-top: 24px;">Map Your Columns</h3>
+                    <p style="margin-bottom: 20px; color: #666;">Select which columns correspond to each field:</p>
+
+                    <div class="mapping-row">
+                        <label>Product Name <span class="required">*</span></label>
+                        <select id="sheetsProductCol"></select>
+                    </div>
+
+                    <div class="mapping-row">
+                        <label>Description</label>
+                        <select id="sheetsDescCol">
+                            <option value="">None</option>
+                        </select>
+                    </div>
+
+                    <div class="mapping-row">
+                        <label>Manufacturer</label>
+                        <select id="sheetsMfgCol">
+                            <option value="">None</option>
+                        </select>
+                    </div>
+
+                    <div class="mapping-row">
+                        <label>Quantity</label>
+                        <select id="sheetsQuantityCol">
+                            <option value="">None</option>
+                        </select>
+                    </div>
+
+                    <div class="mapping-row">
+                        <label>Unit of Measure</label>
+                        <select id="sheetsUomCol">
+                            <option value="">None</option>
+                        </select>
+                    </div>
+
+                    <div class="mapping-row">
+                        <label>Valuation Column</label>
+                        <select id="sheetsValuationCol">
+                            <option value="">Create new "Valuation" column</option>
+                        </select>
+                    </div>
+
+                    <h3 style="margin-top: 24px;">Processing Options</h3>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="sheetsRunInBackground">
+                        <label for="sheetsRunInBackground" style="margin: 0;">Run in background and send email when complete</label>
+                    </div>
+
+                    <div id="emailNotificationGroup" style="display: none; margin-top: 12px;">
+                        <label for="sheetsNotificationEmail">Notification Email <span class="required">*</span></label>
+                        <input type="email" id="sheetsNotificationEmail" placeholder="your-email@example.com" style="margin-top: 8px;">
+                        <small style="display: block; margin-top: 4px; color: #666;">You'll receive an email when processing is complete</small>
+                    </div>
+
+                    <div style="display: flex; gap: 12px; margin-top: 20px;">
+                        <button class="btn-secondary" onclick="cancelSheetsMapping()">Disconnect</button>
+                        <button onclick="startSheetsProcessing()">Start Processing</button>
+                        <button class="btn-secondary" onclick="showScheduleDialog()">📅 Schedule Daily Run</button>
+                    </div>
+                </div>
+
+                <!-- Schedule Dialog -->
+                <div id="scheduleDialog" class="column-mapping" style="display: none;">
+                    <h3>📅 Schedule Daily Automatic Run</h3>
+                    <p style="margin-bottom: 20px; color: #666;">Set a time for this spreadsheet to be automatically processed every day.</p>
+
+                    <div class="form-group">
+                        <label for="scheduleTime">Run Time (24-hour format) <span class="required">*</span></label>
+                        <input type="time" id="scheduleTime" style="width: 200px;">
+                        <small style="display: block; margin-top: 4px; color: #666;">Example: 09:00 for 9 AM, 14:30 for 2:30 PM</small>
+                    </div>
+
+                    <h4 style="margin-top: 24px; margin-bottom: 12px;">Email Notifications</h4>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="scheduleRunInBackground">
+                        <label for="scheduleRunInBackground" style="margin: 0;">Send email notification when complete</label>
+                    </div>
+
+                    <div id="scheduleEmailGroup" style="display: none; margin-top: 12px;">
+                        <label for="scheduleNotificationEmail">Notification Email <span class="required">*</span></label>
+                        <input type="email" id="scheduleNotificationEmail" placeholder="your-email@example.com" style="margin-top: 8px;">
+                        <small style="display: block; margin-top: 4px; color: #666;">You'll receive an email when each scheduled run completes</small>
+                    </div>
+
+                    <div id="existingSchedule" style="display: none; background: #F5F5F5; padding: 16px; border-radius: 8px; margin: 16px 0;">
+                        <h4 style="margin: 0 0 8px 0;">Current Schedule:</h4>
+                        <p style="margin: 0; color: #666;">Daily run at <strong id="currentScheduleTime">-</strong></p>
+                        <button class="btn-secondary" onclick="deleteSchedule()" style="margin-top: 12px; background: #EF4444; color: white; border: none;">Delete Schedule</button>
+                    </div>
+
+                    <div style="display: flex; gap: 12px; margin-top: 20px;">
+                        <button class="btn-secondary" onclick="cancelSchedule()">Cancel</button>
+                        <button onclick="saveSchedule()">Save Schedule</button>
+                    </div>
+                </div>
+
+                <div class="progress-container" id="sheetsProgress">
+                    <h3>Processing Your Google Sheet...</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="sheetsProgressFill" style="width: 0%;">0%</div>
+                    </div>
+                    <div class="progress-text" id="sheetsProgressText">Initializing...</div>
+                    <div class="real-time-tracking" id="sheetsRealTimeTracking" style="display: none; margin-top: 16px;">
+                        <h4 style="margin-bottom: 8px;">📝 Current Edit:</h4>
+                        <p><strong>Sheet:</strong> <span id="currentSheet">-</span></p>
+                        <p><strong>Cell:</strong> <span id="currentCell">-</span></p>
+                        <p><strong>Product:</strong> <span id="currentProduct">-</span></p>
+                        <p><strong>Status:</strong> <span id="currentStatus">-</span></p>
+                    </div>
+                    <div class="alert alert-success" style="display: none;" id="sheetsSuccess">
+                        ✅ Values are being written directly to your Google Sheet! Check your spreadsheet to see updates.
+                    </div>
+                    <button id="sheetsStopBtn" class="btn-secondary" style="display: none; margin-right: 12px;" onclick="stopSheetsProcessing()">Stop Processing</button>
+                    <button id="sheetsDoneBtn" style="display: none;" onclick="resetSheetsTab()">Done</button>
+                </div>
+
+                <div class="alert alert-error" id="sheetsError"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check authentication on page load
+        async function checkAuth() {
+            try {
+                const response = await fetch('/api/auth/check');
+                const data = await response.json();
+
+                if (!data.authenticated) {
+                    window.location.href = '/auth/login.html';
+                    return;
+                }
+
+                // Display username
+                document.getElementById('userDisplay').textContent = `Logged in as: ${data.username}`;
+            } catch (error) {
+                console.error('Auth check failed:', error);
+                window.location.href = '/auth/login.html';
+            }
+        }
+
+        // Logout function
+        async function logout() {
+            try {
+                await fetch('/api/auth/logout', { method: 'POST' });
+                window.location.href = '/auth/login.html';
+            } catch (error) {
+                console.error('Logout failed:', error);
+                window.location.href = '/auth/login.html';
+            }
+        }
+
+        // Check auth on page load
+        checkAuth();
+
+        // Load saved Google Sheets config after authentication
+        loadSavedSheetsConfig();
+
+        // Global state
+        let currentFileId = null;
+        let currentConnectionId = null;
+        let batchJobId = null;
+        let sheetsJobId = null;
+        let progressInterval = null;
+
+        // Tab switching
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            event.target.classList.add('active');
+            document.getElementById(`${tab}-tab`).classList.add('active');
+
+            // Reload saved config when switching to sheets tab
+            if (tab === 'sheets') {
+                loadSavedSheetsConfig();
+            }
+        }
+
+        // =====================================
+        // SINGLE PRODUCT VALUATION
+        // =====================================
+        document.getElementById('valuationForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const loading = document.getElementById('loading');
+            const result = document.getElementById('result');
+            const error = document.getElementById('error');
+            const submitBtn = document.getElementById('submitBtn');
+
+            loading.classList.add('active');
+            result.classList.remove('active');
+            error.classList.remove('active');
+            submitBtn.disabled = true;
+
+            const formData = {
+                product_name: document.getElementById('product_name').value,
+                description: document.getElementById('description').value,
+                manufacturer: document.getElementById('manufacturer').value
+            };
+
+            try {
+                const response = await fetch('/valuation', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    document.getElementById('avgPrice').textContent = '$' + data.pricing_data.average.toFixed(2);
+                    document.getElementById('minPrice').textContent = '$' + data.pricing_data.min.toFixed(2);
+                    document.getElementById('maxPrice').textContent = '$' + data.pricing_data.max.toFixed(2);
+                    document.getElementById('totalListings').textContent = data.pricing_data.total_listings;
+
+                    const priceItems = document.getElementById('priceItems');
+                    priceItems.innerHTML = data.pricing_data.individual_prices
+                        .map(price => `<span class="price-tag">$${price.toFixed(2)}</span>`)
+                        .join('');
+
+                    document.getElementById('analysis').textContent = data.analysis;
+                    result.classList.add('active');
+                } else {
+                    error.textContent = data.error || 'An error occurred. Please try again.';
+                    error.classList.add('active');
+                }
+            } catch (err) {
+                error.textContent = 'Network error. Please check your connection.';
+                error.classList.add('active');
+            } finally {
+                loading.classList.remove('active');
+                submitBtn.disabled = false;
+            }
+        });
+
+        // =====================================
+        // BATCH UPLOAD
+        // =====================================
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+
+        dropZone.addEventListener('click', () => fileInput.click());
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            if (e.dataTransfer.files.length > 0) {
+                fileInput.files = e.dataTransfer.files;
+                handleBatchFileSelect();
+            }
+        });
+
+        fileInput.addEventListener('change', handleBatchFileSelect);
+
+        async function handleBatchFileSelect() {
+            if (!fileInput.files.length) return;
+
+            const file = fileInput.files[0];
+            document.getElementById('fileName').textContent = file.name;
+            document.getElementById('fileInfo').classList.add('active');
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const response = await fetch('/batch-get-headers', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    currentFileId = data.fileId;
+                    showBatchColumnMapping(data.headers);
+                } else {
+                    showError('batchError', data.error || 'Failed to read file headers');
+                }
+            } catch (err) {
+                showError('batchError', 'Failed to upload file: ' + err.message);
+            }
+        }
+
+        function showBatchColumnMapping(headers) {
+            const productCol = document.getElementById('batchProductCol');
+            const descCol = document.getElementById('batchDescCol');
+            const mfgCol = document.getElementById('batchMfgCol');
+            const quantityCol = document.getElementById('batchQuantityCol');
+            const uomCol = document.getElementById('batchUomCol');
+            const valuationCol = document.getElementById('batchValuationCol');
+
+            // Clear existing options
+            productCol.innerHTML = '';
+            descCol.innerHTML = '<option value="">None</option>';
+            mfgCol.innerHTML = '<option value="">None</option>';
+            quantityCol.innerHTML = '<option value="">None</option>';
+            uomCol.innerHTML = '<option value="">None</option>';
+            valuationCol.innerHTML = '<option value="">Create new "Valuation" column</option>';
+
+            // Add header options
+            headers.forEach(header => {
+                productCol.innerHTML += `<option value="${header}">${header}</option>`;
+                descCol.innerHTML += `<option value="${header}">${header}</option>`;
+                mfgCol.innerHTML += `<option value="${header}">${header}</option>`;
+                quantityCol.innerHTML += `<option value="${header}">${header}</option>`;
+                uomCol.innerHTML += `<option value="${header}">${header}</option>`;
+                valuationCol.innerHTML += `<option value="${header}">${header}</option>`;
+            });
+
+            // Auto-select likely columns
+            headers.forEach(header => {
+                const lower = header.toLowerCase();
+                if (lower.includes('product') || lower.includes('name') || lower.includes('item')) {
+                    productCol.value = header;
+                }
+                if (lower.includes('desc')) {
+                    descCol.value = header;
+                }
+                if (lower.includes('manu') || lower.includes('mfg')) {
+                    mfgCol.value = header;
+                }
+                if (lower.includes('quantity') || lower.includes('qty')) {
+                    quantityCol.value = header;
+                }
+                if (lower.includes('unit') || lower.includes('uom') || lower.includes('measure')) {
+                    uomCol.value = header;
+                }
+                if (lower.includes('valuation') || lower.includes('value') || lower.includes('price')) {
+                    valuationCol.value = header;
+                }
+            });
+
+            document.getElementById('batchColumnMapping').classList.add('active');
+        }
+
+        function cancelBatchMapping() {
+            currentFileId = null;
+            fileInput.value = '';
+            document.getElementById('fileInfo').classList.remove('active');
+            document.getElementById('batchColumnMapping').classList.remove('active');
+        }
+
+        async function startBatchProcessing() {
+            const productCol = document.getElementById('batchProductCol').value;
+
+            if (!productCol) {
+                showError('batchError', 'Please select a Product Name column');
+                return;
+            }
+
+            const columnMapping = {
+                productName: productCol,
+                description: document.getElementById('batchDescCol').value || null,
+                manufacturer: document.getElementById('batchMfgCol').value || null,
+                quantity: document.getElementById('batchQuantityCol').value || null,
+                unitOfMeasure: document.getElementById('batchUomCol').value || null,
+                valuationColumn: document.getElementById('batchValuationCol').value || null
+            };
+
+            const processAllSheets = document.getElementById('batchProcessAllSheets').checked;
+
+            try {
+                const response = await fetch('/batch-start-processing', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        fileId: currentFileId,
+                        columnMapping,
+                        processAllSheets
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    batchJobId = data.jobId;
+                    document.getElementById('batchColumnMapping').classList.remove('active');
+                    document.getElementById('batchProgress').classList.add('active');
+                    monitorBatchProgress();
+                } else {
+                    showError('batchError', data.error || 'Failed to start processing');
+                }
+            } catch (err) {
+                showError('batchError', 'Failed to start processing: ' + err.message);
+            }
+        }
+
+        function monitorBatchProgress() {
+            progressInterval = setInterval(async () => {
+                try {
+                    const response = await fetch(`/batch-status/${batchJobId}`);
+                    const job = await response.json();
+
+                    document.getElementById('batchProgressFill').style.width = job.progress + '%';
+                    document.getElementById('batchProgressFill').textContent = job.progress + '%';
+                    document.getElementById('batchProgressText').textContent =
+                        `Processing: ${job.current || 0} of ${job.total || 0} rows`;
+
+                    if (job.status === 'completed') {
+                        clearInterval(progressInterval);
+                        document.getElementById('batchProgressText').textContent = '✅ Processing complete!';
+                        document.getElementById('batchDownloadBtn').style.display = 'block';
+                        document.getElementById('batchDownloadBtn').onclick = () => {
+                            window.location.href = `/batch-download/${batchJobId}`;
+                        };
+                    } else if (job.status === 'failed') {
+                        clearInterval(progressInterval);
+                        showError('batchError', 'Processing failed: ' + job.error);
+                    }
+                } catch (err) {
+                    console.error('Error checking progress:', err);
+                }
+            }, 2000);
+        }
+
+        // =====================================
+        // GOOGLE SHEETS
+        // =====================================
+
+        // Load saved Google Sheets configurations (multiple)
+        let savedConfigs = [];
+        let currentScheduleJobId = null;
+
+        async function loadSavedSheetsConfig() {
+            try {
+                const response = await fetch('/api/sheets-configs');
+                const data = await response.json();
+
+                if (data.success && data.configs && data.configs.length > 0) {
+                    savedConfigs = data.configs;
+                    displaySavedConnections(data.configs);
+                    document.getElementById('savedConnectionsList').style.display = 'block';
+                    document.getElementById('sheets-step-1').style.display = 'none';
+                    console.log(`✅ Loaded ${data.configs.length} saved Google Sheets configuration(s)`);
+                } else {
+                    savedConfigs = [];
+                    document.getElementById('savedConnectionsList').style.display = 'none';
+                    document.getElementById('sheets-step-1').style.display = 'block';
+                }
+            } catch (error) {
+                console.log('No saved configurations found or error loading:', error.message);
+                savedConfigs = [];
+                document.getElementById('savedConnectionsList').style.display = 'none';
+                document.getElementById('sheets-step-1').style.display = 'block';
+            }
+        }
+
+        function displaySavedConnections(configs) {
+            const container = document.getElementById('connectionsContainer');
+            container.innerHTML = configs.map(config => `
+                <div class="connection-card">
+                    <div class="connection-info">
+                        <h4>${config.connection_name}</h4>
+                        <p>Spreadsheet ID: ${config.spreadsheet_id}</p>
+                    </div>
+                    <div class="connection-actions">
+                        <button onclick="useConnection(${config.id})" class="btn-secondary">Use</button>
+                        <button onclick="deleteConnection(${config.id})" style="background: #EF4444; color: white;">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Use saved configuration
+        async function useSavedConfig() {
+            if (!savedConfigData) {
+                showError('sheetsError', 'No saved configuration found');
+                return;
+            }
+
+            try {
+                const response = await fetch('/sheets-connect', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        spreadsheetId: savedConfigData.spreadsheetId,
+                        credentials: savedConfigData.credentials
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    currentConnectionId = data.connectionId;
+                    showSheetsColumnMapping(data);
+                    hideError('sheetsError');
+                } else {
+                    showError('sheetsError', data.error || 'Failed to connect to Google Sheets');
+                }
+            } catch (err) {
+                showError('sheetsError', 'Connection error: ' + err.message);
+            }
+        }
+
+        // Show form to connect new account
+        function showNewConfigForm() {
+            document.getElementById('savedConfigBox').style.display = 'none';
+            document.getElementById('sheets-step-1').style.display = 'block';
+            if (savedConfigData) {
+                document.getElementById('spreadsheetId').value = savedConfigData.spreadsheetId;
+                document.getElementById('serviceAccountCreds').value = savedConfigData.credentials;
+            }
+        }
+
+        // Clear saved configuration
+        async function clearSavedConfig() {
+            if (!confirm('Are you sure you want to delete your saved Google Sheets configuration?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/sheets-config', {
+                    method: 'DELETE'
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    savedConfigData = null;
+                    document.getElementById('savedConfigBox').style.display = 'none';
+                    document.getElementById('sheets-step-1').style.display = 'block';
+                    document.getElementById('spreadsheetId').value = '';
+                    document.getElementById('serviceAccountCreds').value = '';
+                    console.log('✅ Saved configuration cleared');
+                } else {
+                    showError('sheetsError', data.error || 'Failed to clear configuration');
+                }
+            } catch (err) {
+                showError('sheetsError', 'Error clearing configuration: ' + err.message);
+            }
+        }
+
+        async function connectGoogleSheets() {
+            const connectionName = document.getElementById('connectionName').value.trim();
+            const spreadsheetId = document.getElementById('spreadsheetId').value.trim();
+            const credentials = document.getElementById('serviceAccountCreds').value.trim();
+
+            if (!connectionName) {
+                showError('sheetsError', 'Please provide a Connection Name');
+                return;
+            }
+
+            if (!spreadsheetId) {
+                showError('sheetsError', 'Please provide a Spreadsheet ID');
+                return;
+            }
+
+            if (!credentials) {
+                showError('sheetsError', 'Please provide Service Account credentials');
+                return;
+            }
+
+            // Validate JSON format
+            try {
+                JSON.parse(credentials);
+            } catch (e) {
+                showError('sheetsError', 'Invalid JSON format for credentials');
+                return;
+            }
+
+            try {
+                const response = await fetch('/sheets-connect', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        connectionName,
+                        spreadsheetId,
+                        credentials
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    currentConnectionId = data.connectionId;
+                    showSheetsColumnMapping(data);
+                    hideError('sheetsError');
+                    // Reload saved configs to show the new connection in the list
+                    loadSavedSheetsConfig();
+                } else {
+                    showError('sheetsError', data.error || 'Failed to connect to Google Sheets');
+                }
+            } catch (err) {
+                showError('sheetsError', 'Connection error: ' + err.message);
+            }
+        }
+
+        function showSheetsColumnMapping(data) {
+            // Hide connection form and connections list
+            document.getElementById('sheets-step-1').style.display = 'none';
+            document.getElementById('savedConnectionsList').style.display = 'none';
+
+            // Show connected info
+            document.getElementById('sheetsConnectedInfo').innerHTML = `
+                <div class="alert alert-success active">
+                    ✅ Connected to: <strong>${data.spreadsheetName}</strong>
+                </div>
+            `;
+
+            // Show sheet selection
+            const sheetSelection = document.getElementById('sheetSelection');
+            sheetSelection.innerHTML = data.sheetNames.map(name => `
+                <div class="sheet-checkbox">
+                    <input type="checkbox" id="sheet-${name}" value="${name}">
+                    <label for="sheet-${name}" style="margin: 0;">${name}</label>
+                </div>
+            `).join('');
+
+            // Check first sheet by default
+            if (data.sheetNames.length > 0) {
+                document.getElementById(`sheet-${data.sheetNames[0]}`).checked = true;
+            }
+
+            // Populate column dropdowns
+            const productCol = document.getElementById('sheetsProductCol');
+            const descCol = document.getElementById('sheetsDescCol');
+            const mfgCol = document.getElementById('sheetsMfgCol');
+            const quantityCol = document.getElementById('sheetsQuantityCol');
+            const uomCol = document.getElementById('sheetsUomCol');
+            const valuationCol = document.getElementById('sheetsValuationCol');
+
+            productCol.innerHTML = '';
+            descCol.innerHTML = '<option value="">None</option>';
+            mfgCol.innerHTML = '<option value="">None</option>';
+            quantityCol.innerHTML = '<option value="">None</option>';
+            uomCol.innerHTML = '<option value="">None</option>';
+            valuationCol.innerHTML = '<option value="">Create new "Valuation" column</option>';
+
+            data.headers.forEach(header => {
+                productCol.innerHTML += `<option value="${header}">${header}</option>`;
+                descCol.innerHTML += `<option value="${header}">${header}</option>`;
+                mfgCol.innerHTML += `<option value="${header}">${header}</option>`;
+                quantityCol.innerHTML += `<option value="${header}">${header}</option>`;
+                uomCol.innerHTML += `<option value="${header}">${header}</option>`;
+                valuationCol.innerHTML += `<option value="${header}">${header}</option>`;
+            });
+
+            // Auto-select likely columns
+            data.headers.forEach(header => {
+                const lower = header.toLowerCase();
+                // Check for product/catalog/ref columns
+                if (lower.includes('product') || lower.includes('name') || lower.includes('item') ||
+                    lower.includes('catalog') || lower.includes('ref')) {
+                    productCol.value = header;
+                }
+                if (lower.includes('desc')) {
+                    descCol.value = header;
+                }
+                if (lower.includes('manu') || lower.includes('mfg')) {
+                    mfgCol.value = header;
+                }
+                if (lower.includes('quantity') || lower.includes('qty')) {
+                    quantityCol.value = header;
+                }
+                if (lower.includes('unit') || lower.includes('uom') || lower.includes('measure')) {
+                    uomCol.value = header;
+                }
+                if (lower.includes('valuation') || lower.includes('value') || lower.includes('price')) {
+                    valuationCol.value = header;
+                }
+            });
+
+            // Show warning if sheets have different column structures
+            if (data.allHeaders) {
+                const sheetHeadersMatch = Object.values(data.allHeaders).every(headers =>
+                    JSON.stringify(headers) === JSON.stringify(data.headers)
+                );
+                if (!sheetHeadersMatch && data.sheetNames.length > 1) {
+                    console.warn('⚠️  Different sheets have different column structures');
+                }
+            }
+
+            document.getElementById('sheetsColumnMapping').classList.add('active');
+
+            // Add event listener for background processing checkbox
+            document.getElementById('sheetsRunInBackground').addEventListener('change', function() {
+                document.getElementById('emailNotificationGroup').style.display = this.checked ? 'block' : 'none';
+            });
+        }
+
+        function cancelSheetsMapping() {
+            resetSheetsTab();
+        }
+
+        function resetSheetsTab() {
+            currentConnectionId = null;
+            document.getElementById('sheetsColumnMapping').classList.remove('active');
+            document.getElementById('sheetsProgress').classList.remove('active');
+            document.getElementById('spreadsheetId').value = '';
+            document.getElementById('serviceAccountCreds').value = '';
+            hideError('sheetsError');
+
+            // Reload saved config to show proper UI state
+            loadSavedSheetsConfig();
+        }
+
+        async function startSheetsProcessing() {
+            const productCol = document.getElementById('sheetsProductCol').value;
+
+            if (!productCol) {
+                showError('sheetsError', 'Please select a Product Name column');
+                return;
+            }
+
+            // Get selected sheets
+            const selectedSheets = [];
+            document.querySelectorAll('.sheet-checkbox input:checked').forEach(cb => {
+                selectedSheets.push(cb.value);
+            });
+
+            if (selectedSheets.length === 0) {
+                showError('sheetsError', 'Please select at least one sheet to process');
+                return;
+            }
+
+            // Check background processing option
+            const runInBackground = document.getElementById('sheetsRunInBackground').checked;
+            const notificationEmail = runInBackground ? document.getElementById('sheetsNotificationEmail').value.trim() : null;
+
+            // Validate email if background processing is enabled
+            if (runInBackground && !notificationEmail) {
+                showError('sheetsError', 'Please provide an email address for notifications');
+                return;
+            }
+
+            const columnMapping = {
+                productName: productCol,
+                description: document.getElementById('sheetsDescCol').value || null,
+                manufacturer: document.getElementById('sheetsMfgCol').value || null,
+                quantity: document.getElementById('sheetsQuantityCol').value || null,
+                unitOfMeasure: document.getElementById('sheetsUomCol').value || null,
+                valuationColumn: document.getElementById('sheetsValuationCol').value || null
+            };
+
+            const processAllSheets = document.getElementById('sheetsProcessAll').checked;
+
+            try {
+                const response = await fetch('/sheets-start-processing', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        connectionId: currentConnectionId,
+                        columnMapping,
+                        processAllSheets,
+                        selectedSheets,
+                        runInBackground,
+                        notificationEmail
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    sheetsJobId = data.jobId;
+                    document.getElementById('sheetsColumnMapping').classList.remove('active');
+                    document.getElementById('sheetsProgress').classList.add('active');
+
+                    // Show appropriate message based on mode
+                    if (runInBackground) {
+                        document.getElementById('sheetsSuccess').style.display = 'block';
+                        document.getElementById('sheetsSuccess').textContent =
+                            `✅ Processing started in background! You'll receive an email at ${notificationEmail} when complete.`;
+                    } else {
+                        document.getElementById('sheetsSuccess').style.display = 'block';
+                        document.getElementById('sheetsSuccess').textContent =
+                            '✅ Values are being written directly to your Google Sheet! Check your spreadsheet to see updates.';
+                    }
+
+                    monitorSheetsProgress();
+                } else {
+                    showError('sheetsError', data.error || 'Failed to start processing');
+                }
+            } catch (err) {
+                showError('sheetsError', 'Failed to start processing: ' + err.message);
+            }
+        }
+
+        function monitorSheetsProgress() {
+            progressInterval = setInterval(async () => {
+                try {
+                    const response = await fetch(`/sheets-status/${sheetsJobId}`);
+                    const job = await response.json();
+
+                    document.getElementById('sheetsProgressFill').style.width = job.progress + '%';
+                    document.getElementById('sheetsProgressFill').textContent = job.progress + '%';
+                    document.getElementById('sheetsProgressText').textContent =
+                        `Processing: ${job.current || 0} of ${job.total || 0} rows`;
+
+                    // Show real-time tracking info
+                    if (job.currentCell && job.currentProduct) {
+                        const trackingDiv = document.getElementById('sheetsRealTimeTracking');
+                        trackingDiv.style.display = 'block';
+                        document.getElementById('currentSheet').textContent = job.currentSheet || '-';
+                        document.getElementById('currentCell').textContent = job.currentCell || '-';
+                        document.getElementById('currentProduct').textContent = job.currentProduct || '-';
+                        document.getElementById('currentStatus').textContent = job.currentStatus || '-';
+                        document.getElementById('sheetsStopBtn').style.display = 'inline-block';
+                    }
+
+                    if (job.status === 'completed') {
+                        clearInterval(progressInterval);
+                        document.getElementById('sheetsProgressText').textContent =
+                            '✅ Processing complete! Check your Google Sheet.';
+                        document.getElementById('sheetsDoneBtn').style.display = 'block';
+                        document.getElementById('sheetsRealTimeTracking').style.display = 'none';
+                    } else if (job.status === 'failed') {
+                        clearInterval(progressInterval);
+                        showError('sheetsError', 'Processing failed: ' + job.error);
+                        document.getElementById('sheetsRealTimeTracking').style.display = 'none';
+                    }
+                } catch (err) {
+                    console.error('Error checking progress:', err);
+                }
+            }, 2000);
+        }
+
+        async function stopSheetsProcessing() {
+            if (!sheetsJobId) return;
+
+            try {
+                const response = await fetch(`/sheets-stop/${sheetsJobId}`, {
+                    method: 'POST'
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    clearInterval(progressInterval);
+                    document.getElementById('sheetsProgressText').textContent = '⏹️  Processing stopped by user';
+                    document.getElementById('sheetsStopBtn').style.display = 'none';
+                    document.getElementById('sheetsDoneBtn').style.display = 'block';
+                    document.getElementById('sheetsRealTimeTracking').style.display = 'none';
+                } else {
+                    showError('sheetsError', 'Failed to stop processing');
+                }
+            } catch (err) {
+                showError('sheetsError', 'Failed to stop processing: ' + err.message);
+            }
+        }
+
+        // =====================================
+        // CONNECTION MANAGEMENT FUNCTIONS
+        // =====================================
+
+        // Use a saved connection
+        async function useConnection(configId) {
+            const config = savedConfigs.find(c => c.id === configId);
+            if (!config) {
+                showError('sheetsError', 'Configuration not found');
+                return;
+            }
+
+            try {
+                const response = await fetch('/sheets-connect', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        connectionName: config.connection_name,
+                        spreadsheetId: config.spreadsheet_id,
+                        credentials: config.service_account_credentials
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    currentConnectionId = data.connectionId;
+
+                    // Check if there's an active job for this connection
+                    if (data.activeJobId) {
+                        sheetsJobId = data.activeJobId;
+                        // Show the progress interface
+                        document.getElementById('sheetsColumnMapping').classList.remove('active');
+                        document.getElementById('sheetsProgress').classList.add('active');
+                        document.getElementById('sheetsSuccess').style.display = 'block';
+                        // Start monitoring the active job
+                        monitorSheetsProgress();
+                    } else {
+                        // No active job, show normal column mapping
+                        showSheetsColumnMapping(data);
+                        hideError('sheetsError');
+                        // Load any existing schedule for this connection
+                        loadScheduleForConnection(configId);
+                    }
+                } else {
+                    showError('sheetsError', data.error || 'Failed to connect to Google Sheets');
+                }
+            } catch (err) {
+                showError('sheetsError', 'Connection error: ' + err.message);
+            }
+        }
+
+        // Delete a connection
+        async function deleteConnection(configId) {
+            if (!confirm('Are you sure you want to delete this connection?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/sheets-config/${configId}`, {
+                    method: 'DELETE'
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    console.log('Connection deleted successfully');
+                    loadSavedSheetsConfig(); // Reload the list
+                } else {
+                    showError('sheetsError', data.error || 'Failed to delete connection');
+                }
+            } catch (err) {
+                showError('sheetsError', 'Error deleting connection: ' + err.message);
+            }
+        }
+
+        // Show form for new connection
+        function showNewConfigForm() {
+            document.getElementById('savedConnectionsList').style.display = 'none';
+            document.getElementById('sheets-step-1').style.display = 'block';
+            // Clear form fields
+            document.getElementById('connectionName').value = '';
+            document.getElementById('spreadsheetId').value = '';
+            document.getElementById('serviceAccountCreds').value = '';
+        }
+
+        // Cancel new connection
+        function cancelNewConnection() {
+            document.getElementById('sheets-step-1').style.display = 'none';
+            loadSavedSheetsConfig(); // Show saved connections or empty state
+        }
+
+        // =====================================
+        // SCHEDULING FUNCTIONS
+        // =====================================
+
+        // Load schedule for a connection
+        async function loadScheduleForConnection(configId) {
+            try {
+                const response = await fetch('/api/scheduled-jobs');
+                const data = await response.json();
+
+                if (data.success && data.jobs) {
+                    const schedule = data.jobs.find(job => job.sheet_config_id === configId);
+                    if (schedule) {
+                        currentScheduleJobId = schedule.id;
+                    } else {
+                        currentScheduleJobId = null;
+                    }
+                }
+            } catch (err) {
+                console.error('Error loading schedule:', err);
+                currentScheduleJobId = null;
+            }
+        }
+
+        // Show schedule dialog
+        async function showScheduleDialog() {
+            if (!currentConnectionId) {
+                showError('sheetsError', 'Please connect to a spreadsheet first');
+                return;
+            }
+
+            document.getElementById('sheetsColumnMapping').classList.remove('active');
+            document.getElementById('scheduleDialog').style.display = 'block';
+
+            // Add event listener for email notification checkbox
+            document.getElementById('scheduleRunInBackground').addEventListener('change', function() {
+                document.getElementById('scheduleEmailGroup').style.display = this.checked ? 'block' : 'none';
+            });
+
+            // Load existing schedule if any
+            try {
+                const response = await fetch('/api/scheduled-jobs');
+                const data = await response.json();
+
+                if (data.success && data.jobs && data.jobs.length > 0) {
+                    const schedule = data.jobs[0]; // Get the first schedule
+                    currentScheduleJobId = schedule.id;
+                    document.getElementById('scheduleTime').value = schedule.schedule_time;
+                    document.getElementById('currentScheduleTime').textContent = schedule.schedule_time;
+
+                    // Load email notification settings if they exist
+                    if (schedule.run_in_background && schedule.notification_email) {
+                        document.getElementById('scheduleRunInBackground').checked = true;
+                        document.getElementById('scheduleNotificationEmail').value = schedule.notification_email;
+                        document.getElementById('scheduleEmailGroup').style.display = 'block';
+                    }
+
+                    document.getElementById('existingSchedule').style.display = 'block';
+                } else {
+                    currentScheduleJobId = null;
+                    document.getElementById('scheduleTime').value = '';
+                    document.getElementById('scheduleRunInBackground').checked = false;
+                    document.getElementById('scheduleNotificationEmail').value = '';
+                    document.getElementById('scheduleEmailGroup').style.display = 'none';
+                    document.getElementById('existingSchedule').style.display = 'none';
+                }
+            } catch (err) {
+                console.error('Error loading schedule:', err);
+                currentScheduleJobId = null;
+                document.getElementById('existingSchedule').style.display = 'none';
+            }
+        }
+
+        // Save schedule
+        async function saveSchedule() {
+            const scheduleTime = document.getElementById('scheduleTime').value;
+
+            if (!scheduleTime) {
+                showError('sheetsError', 'Please select a time');
+                return;
+            }
+
+            if (!currentConnectionId) {
+                showError('sheetsError', 'No active connection');
+                return;
+            }
+
+            // Get column mapping from the current UI state
+            const productCol = document.getElementById('sheetsProductCol').value;
+            if (!productCol) {
+                showError('sheetsError', 'Please select a Product Name column before scheduling');
+                return;
+            }
+
+            const columnMapping = {
+                productName: productCol,
+                description: document.getElementById('sheetsDescCol').value || null,
+                manufacturer: document.getElementById('sheetsMfgCol').value || null,
+                quantity: document.getElementById('sheetsQuantityCol').value || null,
+                unitOfMeasure: document.getElementById('sheetsUomCol').value || null,
+                valuationColumn: document.getElementById('sheetsValuationCol').value || null
+            };
+
+            // Get selected sheets
+            const selectedSheets = [];
+            document.querySelectorAll('.sheet-checkbox input:checked').forEach(cb => {
+                selectedSheets.push(cb.value);
+            });
+
+            if (selectedSheets.length === 0) {
+                showError('sheetsError', 'Please select at least one sheet to process');
+                return;
+            }
+
+            const processAllSheets = document.getElementById('sheetsProcessAll').checked;
+
+            // Get email notification settings
+            const runInBackground = document.getElementById('scheduleRunInBackground').checked;
+            const notificationEmail = runInBackground ? document.getElementById('scheduleNotificationEmail').value.trim() : null;
+
+            // Validate email if notifications are enabled
+            if (runInBackground && !notificationEmail) {
+                showError('sheetsError', 'Please provide an email address for notifications');
+                return;
+            }
+
+            try {
+                let response;
+
+                const requestBody = {
+                    scheduled_time: scheduleTime,
+                    column_mapping: columnMapping,
+                    process_all_sheets: processAllSheets,
+                    selected_sheets: selectedSheets,
+                    run_in_background: runInBackground,
+                    notification_email: notificationEmail,
+                    is_active: true
+                };
+
+                if (currentScheduleJobId) {
+                    // Update existing schedule
+                    response = await fetch(`/api/scheduled-job/${currentScheduleJobId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(requestBody)
+                    });
+                } else {
+                    // Create new schedule
+                    requestBody.sheet_config_id = currentConnectionId;
+                    response = await fetch('/api/scheduled-job', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(requestBody)
+                    });
+                }
+
+                const data = await response.json();
+
+                if (data.success) {
+                    const emailMsg = runInBackground ? ` You'll receive an email at ${notificationEmail} after each run.` : '';
+                    alert(`Schedule saved! Spreadsheet will be processed daily at ${scheduleTime}.${emailMsg}`);
+                    document.getElementById('scheduleDialog').style.display = 'none';
+                    document.getElementById('sheetsColumnMapping').classList.add('active');
+                    if (data.job) {
+                        currentScheduleJobId = data.job.id;
+                    }
+                } else {
+                    showError('sheetsError', data.error || 'Failed to save schedule');
+                }
+            } catch (err) {
+                showError('sheetsError', 'Error saving schedule: ' + err.message);
+            }
+        }
+
+        // Cancel schedule dialog
+        function cancelSchedule() {
+            document.getElementById('scheduleDialog').style.display = 'none';
+            document.getElementById('sheetsColumnMapping').classList.add('active');
+        }
+
+        // Delete schedule
+        async function deleteSchedule() {
+            if (!currentScheduleJobId) {
+                showError('sheetsError', 'No schedule to delete');
+                return;
+            }
+
+            if (!confirm('Are you sure you want to delete this schedule?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/scheduled-job/${currentScheduleJobId}`, {
+                    method: 'DELETE'
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alert('Schedule deleted successfully');
+                    currentScheduleJobId = null;
+                    document.getElementById('existingSchedule').style.display = 'none';
+                    document.getElementById('scheduleTime').value = '';
+                } else {
+                    showError('sheetsError', data.error || 'Failed to delete schedule');
+                }
+            } catch (err) {
+                showError('sheetsError', 'Error deleting schedule: ' + err.message);
+            }
+        }
+
+        // =====================================
+        // UTILITY FUNCTIONS
+        // =====================================
+        function showError(elementId, message) {
+            const el = document.getElementById(elementId);
+            el.textContent = message;
+            el.classList.add('active');
+        }
+
+        function hideError(elementId) {
+            const el = document.getElementById(elementId);
+            el.classList.remove('active');
+        }
+
+    </script>
+</body>
+</html>
